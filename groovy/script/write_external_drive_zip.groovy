@@ -22,7 +22,8 @@
  * Output (failure): dcma.zip.error.code und dcma.zip.error.message
  *               -> zip_failure_callback.groovy -> POST .../zip-failure
  *   EXTERNAL_DRIVE_UNAVAILABLE    Datenträger nicht eingehängt, fehlt oder ist ein Link
- *   EXTERNAL_DRIVE_FULL           zu wenig freier Platz
+ *   EXTERNAL_DRIVE_FULL           zu wenig freier Platz (vorab geprüft oder beim
+ *                                 Schreiben: "No space left on device")
  *   EXTERNAL_DRIVE_WRITE_FAILED   Schreiben fehlgeschlagen (Rechte, E/A-Fehler)
  *   EXTERNAL_DRIVE_INVALID_TARGET Ziel fehlt, ist kein gültiges JSON oder passt nicht
  *
@@ -36,12 +37,17 @@
  * umbenannt. Alle Namen werden hier noch einmal geprüft: kein '/', kein '..'.
  *
  * Meldungen und Logs enthalten nur Namen und Codes, keine Patientendaten.
+ * Bei E/A-Fehlern steht die Ursache in der Meldung (Klasse und Grund, ohne
+ * Pfad). Fehler beim Lesen des FlowFiles kommen von NiFi als
+ * ProcessException mit der IOException als Ursache und werden ausgepackt.
  */
 import groovy.json.JsonSlurper
+import org.apache.nifi.processor.exception.ProcessException
 import org.apache.nifi.processor.io.InputStreamCallback
 
 import java.nio.channels.FileChannel
 import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.FileSystemException
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
@@ -82,6 +88,29 @@ def name = { Object value, String pattern, String what ->
         invalid("Invalid ${what} in zip-target")
     }
     text
+}
+
+/**
+ * Ursache eines Schreibfehlers für die Meldung: die IOException, auch wenn NiFi
+ * sie in eine ProcessException verpackt hat; Klasse und Grund, ohne Pfad.
+ * full = true bei vollem Datenträger oder überschrittenem Kontingent.
+ */
+def ioCause = { Throwable error ->
+    Throwable cause = error
+    while (cause != null && !(cause instanceof IOException)) {
+        cause = cause.cause
+    }
+    Throwable shown = cause ?: error
+    String reason = shown instanceof FileSystemException ? ((FileSystemException) shown).reason : shown.message
+    boolean full = reason != null &&
+            (reason.contains("No space left on device") || reason.contains("Disk quota exceeded"))
+    [detail: shown.class.simpleName + (reason ? ": " + reason : ""), full: full]
+}
+
+/** Schreibfehler auf dem Datenträger melden; voller Datenträger als EXTERNAL_DRIVE_FULL. */
+def writeFailed = { String what, Throwable error ->
+    def cause = ioCause(error)
+    fail(cause.full ? "EXTERNAL_DRIVE_FULL" : "EXTERNAL_DRIVE_WRITE_FAILED", "${what}: ${cause.detail}")
 }
 
 def device = { Path path ->
@@ -205,8 +234,7 @@ try {
     } catch (DriveException e) {
         throw e
     } catch (IOException e) {
-        fail("EXTERNAL_DRIVE_WRITE_FAILED",
-                "Directory on external drive ${directory} not created: ${e.class.simpleName}")
+        writeFailed("Directory on external drive ${directory} not created", e)
     }
 
     Path file = patientDir.resolve(fileName)
@@ -216,9 +244,9 @@ try {
             Files.copy(input, part, StandardCopyOption.REPLACE_EXISTING)
         } as InputStreamCallback)
         FileChannel.open(part, StandardOpenOption.WRITE).withCloseable { it.force(true) }
-    } catch (IOException e) {
-        fail("EXTERNAL_DRIVE_WRITE_FAILED",
-                "ZIP not written to external drive ${directory}: ${e.class.simpleName}")
+    } catch (IOException | ProcessException e) {
+        // session.read verpackt die IOException aus dem Callback in eine ProcessException
+        writeFailed("ZIP not written to external drive ${directory}", e)
     }
 
     long written = Files.size(part)
@@ -263,10 +291,13 @@ try {
     if (part != null) {
         try { Files.deleteIfExists(part) } catch (IOException ignored) { }
     }
-    log.error("Series ZIP not written to external drive: {}", [e.class.simpleName] as Object[])
+    def cause = ioCause(e)
+    String code = cause.full ? "EXTERNAL_DRIVE_FULL" : "EXTERNAL_DRIVE_WRITE_FAILED"
+    String message = "Writing to the external drive failed: " + cause.detail
+    log.error("Series ZIP not written to external drive: {} {}", [code, message] as Object[])
     flowFile = session.putAllAttributes(flowFile, [
-            "dcma.zip.error.code"   : "EXTERNAL_DRIVE_WRITE_FAILED",
-            "dcma.zip.error.message": "Writing to the external drive failed: " + e.class.simpleName
+            "dcma.zip.error.code"   : code,
+            "dcma.zip.error.message": message.length() > 1000 ? message.substring(0, 1000) : message
     ])
     session.transfer(flowFile, REL_FAILURE)
 }

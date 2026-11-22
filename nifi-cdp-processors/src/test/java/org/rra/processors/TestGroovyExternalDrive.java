@@ -195,6 +195,23 @@ public class TestGroovyExternalDrive {
         assertEquals(0, count(vm));
     }
 
+    @Test
+    public void writeErrorKeepsItsCause() throws Exception {
+        assumeShmIsAMountPoint();
+        // .part ist ein nicht leerer Ordner: Files.copy im Callback von session.read
+        // scheitert, NiFi verpackt die IOException in eine ProcessException
+        Path part = Files.createDirectories(Paths.get("/dev/shm", folder, "PSN-0001", "." + RETRIEVE_ID + ".zip.part"));
+        Files.write(part.resolve("x"), new byte[] {1});
+
+        MockFlowFile flowFile = failure(runner(), "/dev", target("shm", folder));
+
+        flowFile.assertAttributeEquals("dcma.zip.error.code", "EXTERNAL_DRIVE_WRITE_FAILED");
+        String message = flowFile.getAttribute("dcma.zip.error.message");
+        assertTrue(message.contains("DirectoryNotEmptyException"), message);
+        assertFalse(message.contains("ProcessException"), message);
+        assertFalse(message.contains(folder), "no path in the message: " + message);
+    }
+
     // --------------------------------------------------
     // Ungültiges Ziel
     // --------------------------------------------------
