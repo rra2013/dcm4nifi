@@ -193,12 +193,6 @@ public class DcmDeIdentifier {
             Tag.TreatmentSites,
             Tag.TreatmentMachineName,
             Tag.TransducerIdentificationSequence,
-            Tag.TimeOfDocumentCreationOrVerbalTransactionTrial,
-            Tag.TimeOfLastCalibration,
-            Tag.TimeOfLastDetectorCalibration,
-            Tag.TimeOfSecondaryCapture,
-            Tag.TemplateLocalVersion,
-            Tag.TemplateVersion,
             Tag.StructureSetName,
             Tag.StructureSetDescription,
             Tag.SpecimenShortDescription,
@@ -206,7 +200,6 @@ public class DcmDeIdentifier {
             Tag.SpecimenDetailedDescription,
             Tag.SourceManufacturer,
             Tag.SourceImageSequence,
-            Tag.SOPAuthorizationDateTime,
             Tag.SetupTechniqueDescription,
             Tag.ShieldingDeviceDescription,
             Tag.SlideIdentifier,
@@ -248,7 +241,6 @@ public class DcmDeIdentifier {
             Tag.NetworkID,
             Tag.NonconformingDataElementValue,
             Tag.NonconformingModifiedAttributesSequence,
-            Tag.MostRecentTreatmentDate,
             Tag.MultienergyAcquisitionDescription,
             Tag.MakerNote,
             Tag.LensMake,
@@ -256,11 +248,9 @@ public class DcmDeIdentifier {
             Tag.LensSerialNumber,
             Tag.LensSpecification,
             Tag.LongDeviceDescription,
-            Tag.IssueTimeOfImagingServiceRequest,
             Tag.LabelText,
             Tag.IssuerOfServiceEpisodeIDSequence,
             Tag.IssuerOfAdmissionIDSequence,
-            Tag.IssueDateOfImagingServiceRequest,
             Tag.InterpretationID,
             Tag.InstitutionalDepartmentTypeCodeSequence,
             Tag.InstanceOriginStatus,
@@ -295,8 +285,6 @@ public class DcmDeIdentifier {
             Tag.GPSTrackRef,
             Tag.GPSVersionID,
             Tag.FilterLookupTableDescription,
-            Tag.FindingsGroupRecordingDateTrial,
-            Tag.FindingsGroupRecordingTimeTrial,
             Tag.FixationDeviceDescription,
             Tag.EntityName,
             Tag.EquipmentFrameOfReferenceDescription,
@@ -379,6 +367,21 @@ public class DcmDeIdentifier {
             Tag.SourceSerialNumber,
     };
     private static final int[] X_DATES = {
+            // Dates and times that PS3.15 retains with the Longitudinal Temporal
+            // Information options; they were in X, so they were removed also with
+            // date shift instead of being shifted.
+            Tag.FindingsGroupRecordingDateTrial,
+            Tag.FindingsGroupRecordingTimeTrial,
+            Tag.IssueDateOfImagingServiceRequest,
+            Tag.IssueTimeOfImagingServiceRequest,
+            Tag.MostRecentTreatmentDate,
+            Tag.SOPAuthorizationDateTime,
+            Tag.TemplateLocalVersion,
+            Tag.TemplateVersion,
+            Tag.TimeOfDocumentCreationOrVerbalTransactionTrial,
+            Tag.TimeOfLastCalibration,
+            Tag.TimeOfLastDetectorCalibration,
+            Tag.TimeOfSecondaryCapture,
             Tag.CurveDate,
             Tag.CurveTime,
             Tag.ExpectedCompletionDateTime,
@@ -557,7 +560,6 @@ public class DcmDeIdentifier {
             Tag.XRaySourceID,
             Tag.UserContentLongLabel,
             Tag.UserContentLabel,
-            Tag.TreatmentToleranceViolationDateTime,
             Tag.TreatmentToleranceViolationDescription,
             Tag.TreatmentSite,
             Tag.TreatmentPositionGroupLabel,
@@ -611,6 +613,7 @@ public class DcmDeIdentifier {
             Tag.InstitutionName,
     };
     private static final int[] D_DATES = {
+            Tag.TreatmentToleranceViolationDateTime, // was in D: replaced also with date shift
             Tag.AcquisitionDateTime,
             Tag.ContentDate,
             Tag.ContentTime,
@@ -832,20 +835,71 @@ public class DcmDeIdentifier {
         dummyValues.setString(tag, vr, s);
     }
     public void deidentify(Attributes attrs, final List<Deidentify.AuxTag> retainTagsList) {
+        deidentify(attrs, retainTagsList, null);
+    }
+
+    /**
+     * @param retainTagsList tags kept on top of the Basic Profile: the tags of the
+     *                       profile and the fixed list of the flow ("Retain Tags")
+     * @param profile        DCMA profile for (0012,0063) and (0012,0064); {@code null}
+     *                       = no DCMA profile entry (as before the profiles)
+     */
+    public void deidentify(Attributes attrs, final List<Deidentify.AuxTag> retainTagsList, DeidProfile profile) {
         IDWithIssuer pid = options.contains(Option.RetainPatientIDHashOption) ? IDWithIssuer.pidOf(attrs) : null;
         deidentifyItem(attrs, retainTagsList);
         correct(attrs);
         if (pid != null) attrs.setString(Tag.PatientID, VR.LO, hash(pid));
         attrs.setString(Tag.PatientIdentityRemoved, VR.CS, YES);
         attrs.setString(Tag.LongitudinalTemporalInformationModified, VR.CS, longitudinalTemporalInformation());
-        Sequence sq = attrs.ensureSequence(Tag.DeidentificationMethodCodeSequence, options.size());
-        List<String> allMeanings = new ArrayList<>();
+        List<Code> codes = new ArrayList<>();
         for (Option option : options) {
-            sq.add(option.code.toItem());
-            allMeanings.add(option.code.getCodeMeaning());
+            codes.add(option.code);
+        }
+        if (profile != null) {
+            codes.addAll(profile.codes());
+        }
+        Sequence sq = attrs.ensureSequence(Tag.DeidentificationMethodCodeSequence, codes.size());
+        List<String> methods = new ArrayList<>();
+        for (Code code : codes) {
+            sq.add(code.toItem());
+            methods.add(code.getCodeMeaning());
+        }
+        if (profile != null) {
+            methods.addAll(profileMethod(profile, retainTagsList));
         }
         //Recommended
-        attrs.setString(Tag.DeidentificationMethod, VR.LO, allMeanings.toArray(new String[0]));
+        attrs.setString(Tag.DeidentificationMethod, VR.LO, methods.toArray(new String[0]));
+    }
+
+    /** Longest value of DeidentificationMethod (VR LO). */
+    static final int LO_MAX = 64;
+
+    /**
+     * Values for DeidentificationMethod (0012,0063): "DCMA profile MIDDLE", then
+     * the kept tags (profile and fixed flow list) as "Retained: A, B, ...",
+     * split so that no value is longer than 64 characters (LO).
+     */
+    static List<String> profileMethod(DeidProfile profile, List<Deidentify.AuxTag> retained) {
+        List<String> values = new ArrayList<>();
+        values.add("DCMA profile " + profile.name());
+        SortedSet<String> names = new TreeSet<>();
+        for (Deidentify.AuxTag tag : retained) {
+            names.add(tag.getName());
+        }
+        StringBuilder value = new StringBuilder();
+        for (String name : names) {
+            String prefix = value.length() == 0 ? "Retained: " : ", ";
+            if (value.length() > 0 && value.length() + prefix.length() + name.length() > LO_MAX) {
+                values.add(value.toString());
+                value.setLength(0);
+                prefix = "Retained: ";
+            }
+            value.append(prefix).append(name);
+        }
+        if (value.length() > 0) {
+            values.add(value.toString());
+        }
+        return values;
     }
 
     public String remapUID(String uid) {
@@ -903,16 +957,11 @@ public class DcmDeIdentifier {
      */
     private void deidentifyItem(Attributes attrs, List<Deidentify.AuxTag> retainTagsList) {
 
-        Map<Integer,Object> valuesRetain = new HashMap<>();
-        retainTagsList.forEach(tag -> {
-            if (tag.getVr() == VR.SQ){
-                Sequence sequence = attrs.getSequence(tag.getTag());
-                valuesRetain.put(tag.getTag(), sequence);
-            }else{
-                String valueStr = attrs.getString(tag.getTag());
-                valuesRetain.put(tag.getTag(), valueStr);
-            }
-        });
+        // Kept tags with their complete value: all values of a multi-valued tag,
+        // binary VRs and sequences (getString kept only the first value)
+        int[] retainTags = retainTagsList.stream().mapToInt(Deidentify.AuxTag::getTag).distinct().sorted().toArray();
+        Attributes valuesRetain = new Attributes(retainTags.length);
+        valuesRetain.addSelected(attrs, retainTags);
 
         attrs.removePrivateAttributes();
         attrs.removeCurveData();
@@ -936,23 +985,7 @@ public class DcmDeIdentifier {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-        valuesRetain.forEach((tag,value) -> {
-            VR vr = ElementDictionary.getStandardElementDictionary().vrOf(tag);
-            if (vr == VR.SQ) {
-                Sequence originalSeq = (Sequence) value;
-                if (originalSeq != null) {
-                    Sequence newSeq = attrs.newSequence(tag, originalSeq.size());
-                    for (Attributes item : originalSeq) {
-                        newSeq.add(new Attributes(item)); // Deep copy
-                    }
-                }
-            } else {
-                String s = (String) value;
-                if (s != null) {
-                    attrs.setString(tag, vr, s);
-                }
-            }
-        });
+        attrs.addAll(valuesRetain);
     }
 
     public enum Option {

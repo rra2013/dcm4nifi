@@ -77,6 +77,17 @@ public class GeneralAnonymizer {
     }
 
     public static Attributes pseudonymize2(InputStream inputStream, OutputStream outputStream,String retaintags, String pseudoPid, String pseudoName, Integer dateShift) throws Exception {
+        return pseudonymize2(inputStream, outputStream, retaintags, null, pseudoPid, pseudoName, dateShift);
+    }
+
+    /**
+     * @param profile DCMA de-identification profile (tags kept in addition to
+     *                {@code retaintags}, recorded in (0012,0063)/(0012,0064));
+     *                {@code null} = no profile
+     */
+    public static Attributes pseudonymize2(InputStream inputStream, OutputStream outputStream, String retaintags,
+                                           DeidProfile profile, String pseudoPid, String pseudoName,
+                                           Integer dateShift) throws Exception {
         final DicomDataReader data = new DicomDataReader(inputStream, retainPixelData);
         final Attributes attributes = data.getAttributes();
 
@@ -88,6 +99,7 @@ public class GeneralAnonymizer {
         final Attributes anonym = deidentify.deidentifyAttributes(
                 attributes,
                 retaintags,
+                profile,
                 pseudoPid,
                 pseudoName,
                dateShift

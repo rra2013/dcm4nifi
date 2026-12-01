@@ -9,6 +9,7 @@ import org.apache.nifi.annotation.documentation.CapabilityDescription;
 import org.apache.nifi.annotation.documentation.Tags;
 import org.apache.nifi.annotation.documentation.UseCase;
 import org.apache.nifi.components.PropertyDescriptor;
+import org.apache.nifi.components.Validator;
 import org.apache.nifi.expression.ExpressionLanguageScope;
 import org.apache.nifi.flowfile.FlowFile;
 import org.apache.nifi.processor.AbstractProcessor;
@@ -22,6 +23,7 @@ import org.dcm4che3.data.Attributes;
 import org.dcm4che3.data.Tag;
 import org.rra.deidentify.GeneralAnonymizer;
 import org.rra.deidentify.DateShifter;
+import org.rra.deidentify.DeidProfile;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -77,9 +79,27 @@ public class Pseudonymizer2 extends AbstractProcessor {
             .addValidator(StandardValidators.INTEGER_VALIDATOR)
             .build();
 
+    public static final PropertyDescriptor DEID_PROFILE = new PropertyDescriptor.Builder()
+            .name("deid-profile")
+            .displayName("De-identification Profile")
+            .description("DCMA de-identification profile FULL, MIDDLE or LIGHT (supports FlowFile Expression "
+                    + "Language), set by extract_pseudonym_order_ORM_O01 from the HL7 OBX DEID_PROFILE. Empty means "
+                    + "FULL (Basic Profile, as before). MIDDLE and LIGHT keep a fixed list of additional tags "
+                    + "(patient characteristics, descriptions, device; LIGHT also institution) and add the codes "
+                    + "113108, 113109 and 113112 to (0012,0064); the profile and all kept tags are written to "
+                    + "(0012,0063). An unknown profile routes the FlowFile to failure, it never keeps more tags.")
+            .required(false)
+            .defaultValue("${dcma.deid.profile}")
+            .expressionLanguageSupported(ExpressionLanguageScope.FLOWFILE_ATTRIBUTES)
+            // checked per FlowFile (DeidProfile.of); empty means FULL
+            .addValidator(Validator.VALID)
+            .build();
+
     public static final PropertyDescriptor RETAIN_TAGS = new PropertyDescriptor.Builder()
             .name("Retain Tags")
-            .description("Comma-separated DICOM tags retained during pseudonymization, e.g. StudyDate,ContrastBolusAgent.")
+            .description("Comma-separated DICOM tags retained during pseudonymization for all projects, e.g. "
+                    + "StudyDate,ContrastBolusAgent, in addition to the tags of the de-identification profile. "
+                    + "Kept for backward compatibility; prefer the profiles.")
             .required(false)
             .addValidator(StandardValidators.NON_EMPTY_VALIDATOR)
             .build();
@@ -99,7 +119,7 @@ public class Pseudonymizer2 extends AbstractProcessor {
 
     @Override
     protected void init(final ProcessorInitializationContext context) {
-        descriptors = List.of(PSEUDO_PID, PSEUDO_NAME, DATE_SHIFT, RETAIN_TAGS);
+        descriptors = List.of(PSEUDO_PID, PSEUDO_NAME, DATE_SHIFT, DEID_PROFILE, RETAIN_TAGS);
         relationships = Set.of(REL_SUCCESS, REL_FAILURE);
     }
 
@@ -124,12 +144,14 @@ public class Pseudonymizer2 extends AbstractProcessor {
         final String pseudoName;
         final Integer dateShift;
         final String retainTags;
+        final String profileName;
         try {
             pseudoPID = context.getProperty(PSEUDO_PID).evaluateAttributeExpressions(flowFile).getValue();
             pseudoName = context.getProperty(PSEUDO_NAME).evaluateAttributeExpressions(flowFile).getValue();
             dateShift = context.getProperty(DATE_SHIFT).evaluateAttributeExpressions(flowFile).asInteger();
             retainTags = context.getProperty(RETAIN_TAGS).isSet()
                     ? context.getProperty(RETAIN_TAGS).getValue() : null;
+            profileName = context.getProperty(DEID_PROFILE).evaluateAttributeExpressions(flowFile).getValue();
         } catch (IllegalArgumentException e) {
             routeFailure(session, flowFile, "Invalid pseudonymization property value");
             return;
@@ -141,6 +163,13 @@ public class Pseudonymizer2 extends AbstractProcessor {
         }
         if (dateShift == null || Math.abs(dateShift) > DateShifter.MAX_DAYS) {
             routeFailure(session, flowFile, "Invalid date shift");
+            return;
+        }
+        final DeidProfile profile;
+        try {
+            profile = DeidProfile.of(profileName);
+        } catch (IllegalArgumentException e) {
+            routeFailure(session, flowFile, "Invalid de-identification profile");
             return;
         }
 
@@ -155,7 +184,7 @@ public class Pseudonymizer2 extends AbstractProcessor {
                 try (BufferedInputStream bufferedIn = new BufferedInputStream(in);
                      BufferedOutputStream bufferedOut = new BufferedOutputStream(out)) {
                     Attributes dcm = GeneralAnonymizer.pseudonymize2(
-                            bufferedIn, bufferedOut, retainTags, pseudoPID, pseudoName, dateShift);
+                            bufferedIn, bufferedOut, retainTags, profile, pseudoPID, pseudoName, dateShift);
                     if (dcm == null) {
                         throw new IOException("Anonymizer returned no DICOM attributes");
                     }

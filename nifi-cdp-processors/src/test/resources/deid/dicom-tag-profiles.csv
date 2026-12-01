@@ -1,0 +1,647 @@
+# Generated from the Excel "DICOM_Tags_Confidentiality_Options_ISDS_new.xlsx" (sheet SUMMARY,
+# columns B, C, D, F, G, H, I), the tag list of the concept "Konzept:
+# De-Identifikationsprofile für DCMA" (MIDDLE and LIGHT not yet approved). Do not edit
+# by hand: export the Excel again when it changes. Checked by DeidProfileExcelTest.
+Tag;Attribute Name;Basic Profile;FULL;MIDDLE;LIGHT;Date Shift
+(0008,0050);Accession Number;Z;Z;Z;Z;wie Profil
+(0018,4000);Acquisition Comments;X;X;X;X;wie Profil
+(0040,0555);Acquisition Context Sequence;X/Z;X;X;X;wie Profil
+(0008,0022);Acquisition Date;X/Z;Z;Z;Z;K (verschoben)
+(0008,002A);Acquisition DateTime;X/Z/D;D;D;D;K (verschoben)
+(0018,1400);Acquisition Device Processing Description;X/D;D;D;D;wie Profil
+(0018,11BB);Acquisition Field Of View Label;D;D;D;D;wie Profil
+(0018,9424);Acquisition Protocol Description;X;X;X;X;wie Profil
+(0008,0032);Acquisition Time;X/Z;Z;Z;Z;K (Uhrzeit unverändert)
+(0008,0017);Acquisition UID;U;U;U;U;wie Profil
+(0040,4035);Actual Human Performers Sequence;X;X;X;X;wie Profil
+(0010,21B0);Additional Patient History;X;X;X;X;wie Profil
+(0040,A353);Address (Trial);X;X;X;X;wie Profil
+(0038,0010);Admission ID;X;X;X;X;wie Profil
+(0038,0020);Admitting Date;X;X;X;X;K (verschoben)
+(0008,1084);Admitting Diagnoses Code Sequence;X;X;X;X;wie Profil
+(0008,1080);Admitting Diagnoses Description;X;X;X;X;wie Profil
+(0038,0021);Admitting Time;X;X;X;X;K (Uhrzeit unverändert)
+(0000,1000);Affected SOP Instance UID;X;X;X;X;wie Profil
+(0010,2110);Allergies;X;X;X;X;wie Profil
+(006A,0006);Annotation Group Description;X;X;X;X;wie Profil
+(006A,0005);Annotation Group Label;D;D;D;D;wie Profil
+(006A,0003);Annotation Group UID;D;U;U;U;wie Profil
+(0044,0004);Approval Status DateTime;X;X;X;X;K (verschoben)
+(4000,0010);Arbitrary;X;X;X;X;wie Profil
+(0044,0104);Assertion DateTime;D;D;D;D;K (verschoben)
+(0044,0105);Assertion Expiration DateTime;X;X;X;X;K (verschoben)
+(0400,0562);Attribute Modification DateTime;D;D;D;D;K (verschoben)
+(0040,A078);Author Observer Sequence;X;X;X;X;wie Profil
+(2200,0005);Barcode Value;X/Z;X;X;X;wie Profil
+(300A,00C3);Beam Description;X;X;X;X;wie Profil
+(300C,0127);Beam Hold Transition DateTime;D;D;D;D;K (verschoben)
+(300A,00DD);Bolus Description;X;X;X;X;wie Profil
+(0010,1081);Branch of Service;X;X;X;X;wie Profil
+(0014,407E);Calibration Date;X;X;X;X;K (verschoben)
+(0018,1203);Calibration DateTime;Z;Z;Z;Z;K (verschoben)
+(0014,407C);Calibration Time;X;X;X;X;K (Uhrzeit unverändert)
+(0016,004D);Camera Owner Name;X;X;X;X;wie Profil
+(0018,1007);Cassette ID;X;X;X;X;wie Profil
+(0400,0115);Certificate of Signer;D;D;D;D;wie Profil
+(0400,0310);Certified Timestamp;X;X;X;X;wie Profil
+(0012,0060);Clinical Trial Coordinating Center Name;Z;Z;Z;Z;wie Profil
+(0012,0082);Clinical Trial Protocol Ethics Committee Approval Number;X;X;X;X;wie Profil
+(0012,0081);Clinical Trial Protocol Ethics Committee Name;D;D;D;D;wie Profil
+(0012,0020);Clinical Trial Protocol ID;D;D;D;D;wie Profil
+(0012,0021);Clinical Trial Protocol Name;Z;Z;Z;Z;wie Profil
+(0012,0072);Clinical Trial Series Description;X;X;X;X;wie Profil
+(0012,0071);Clinical Trial Series ID;X;X;X;X;wie Profil
+(0012,0030);Clinical Trial Site ID;Z;Z;Z;Z;wie Profil
+(0012,0031);Clinical Trial Site Name;Z;Z;Z;Z;wie Profil
+(0012,0010);Clinical Trial Sponsor Name;D;D;D;D;wie Profil
+(0012,0040);Clinical Trial Subject ID;D;D;D;D;wie Profil
+(0012,0042);Clinical Trial Subject Reading ID;D;D;D;D;wie Profil
+(0012,0051);Clinical Trial Time Point Description;X;X;X;X;wie Profil
+(0012,0050);Clinical Trial Time Point ID;Z;Z;Z;Z;wie Profil
+(0040,0310);Comments on Radiation Dose;X;X;X;X;wie Profil
+(0040,0280);Comments on the Performed Procedure Step;X;X;X;X;wie Profil
+(300A,02EB);Compensator Description;X;X;X;X;wie Profil
+(0020,9161);Concatenation UID;U;U;U;U;wie Profil
+(3010,000F);Conceptual Volume Combination Description;Z;Z;Z;Z;wie Profil
+(3010,0017);Conceptual Volume Description;Z;Z;Z;Z;wie Profil
+(3010,0006);Conceptual Volume UID;U;U;U;U;wie Profil
+(0040,3001);Confidentiality Constraint on Patient Data Description;X;X;X;X;wie Profil
+(3010,0013);Constituent Conceptual Volume UID;U;U;U;U;wie Profil
+(0008,009C);Consulting Physician's Name;Z;Z;Z;Z;wie Profil
+(0008,009D);Consulting Physician Identification Sequence;X;X;X;X;wie Profil
+(0050,001B);Container Component ID;X;X;X;X;wie Profil
+(0040,051A);Container Description;X;X;X;X;wie Profil
+(0040,0512);Container Identifier;D;D;D;D;wie Profil
+(0070,0086);Content Creator's Identification Code Sequence;X;X;X;X;wie Profil
+(0070,0084);Content Creator's Name;Z/D;Z;Z;Z;wie Profil
+(0008,0023);Content Date;Z/D;D;D;D;K (verschoben)
+(0040,A730);Content Sequence;D;X;X;X;wie Profil
+(0008,0033);Content Time;Z/D;D;D;D;K (Uhrzeit unverändert)
+(0008,0107);Context Group Local Version;D;D;D;D;K (verschoben)
+(0008,0106);Context Group Version;D;D;D;D;K (verschoben)
+(0018,0010);Contrast/Bolus Agent;Z/D;Z;Z;K;wie Profil
+(0018,1042);Contrast/Bolus Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(0018,1043);Contrast/Bolus Stop Time;X;X;X;X;K (Uhrzeit unverändert)
+(0018,A002);Contribution DateTime;X;X;X;X;K (verschoben)
+(0018,A003);Contribution Description;X;X;X;X;wie Profil
+(0010,2150);Country of Residence;X;X;X;X;wie Profil
+(2100,0040);Creation Date;X;X;X;X;K (verschoben)
+(2100,0050);Creation Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,A307);Current Observer (Trial);X;X;X;X;wie Profil
+(0038,0300);Current Patient Location;X;X;X;X;wie Profil
+(50xx,xxxx);Curve Data;X;X;X;X;wie Profil
+(0008,0025);Curve Date;X;X;X;X;K (verschoben)
+(0008,0035);Curve Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,A07C);Custodial Organization Sequence;X;X;X;X;wie Profil
+(FFFC,FFFC);Data Set Trailing Padding;X;X;X;X;wie Profil
+(0040,A121);Date;D;D;D;D;K (verschoben)
+(0040,A110);Date of Document or Verbal Transaction (Trial);X;X;X;X;K (verschoben)
+(0018,1200);Date of Last Calibration;X;X;X;X;K (verschoben)
+(0018,700C);Date of Last Detector Calibration;X/D;X;X;X;K (verschoben)
+(0018,1012);Date of Secondary Capture;X;X;X;X;K (verschoben)
+(0040,A120);DateTime;D;D;D;D;K (verschoben)
+(0018,1202);DateTime of Last Calibration;X;X;X;X;K (verschoben)
+(0018,9701);Decay Correction DateTime;D;D;D;D;K (verschoben)
+(0018,937F);Decomposition Description;X;X;X;X;wie Profil
+(0008,2111);Derivation Description;X;X;X;X;wie Profil
+(2100,0140);Destination AE;D;D;D;D;wie Profil
+(0018,700A);Detector ID;X/D;D;D;D;wie Profil
+(3010,001B);Device Alternate Identifier;Z;Z;Z;Z;wie Profil
+(0050,0020);Device Description;X;X;X;X;wie Profil
+(3010,002D);Device Label;D;D;D;D;wie Profil
+(0018,1000);Device Serial Number;X/Z/D;D;K;K;wie Profil
+(0016,004B);Device Setting Description;X;X;X;X;wie Profil
+(0018,1002);Device UID;U;U;U;U;wie Profil
+(0400,0105);Digital Signature DateTime;D;D;D;D;K (verschoben)
+(FFFA,FFFA);Digital Signatures Sequence;X;X;X;X;wie Profil
+(0400,0100);Digital Signature UID;U;U;U;U;wie Profil
+(0020,9164);Dimension Organization UID;U;U;U;U;wie Profil
+(0038,0030);Discharge Date;X;X;X;X;K (verschoben)
+(0038,0040);Discharge Diagnosis Description;X;X;X;X;wie Profil
+(0038,0032);Discharge Time;X;X;X;X;K (Uhrzeit unverändert)
+(300A,079A);Displacement Reference Label;X;X;X;X;wie Profil
+(4008,011A);Distribution Address;X;X;X;X;wie Profil
+(4008,0119);Distribution Name;X;X;X;X;wie Profil
+(300A,0016);Dose Reference Description;X;X;X;X;wie Profil
+(300A,0013);Dose Reference UID;U;U;U;U;wie Profil
+(3010,006E);Dosimetric Objective UID;U;U;U;U;wie Profil
+(0068,6226);Effective DateTime;D;D;D;D;K (verschoben)
+(0042,0011);Encapsulated Document;D;D;D;D;wie Profil
+(0018,9517);End Acquisition DateTime;X/D;D;D;D;K (verschoben)
+(3010,0037);Entity Description;X;X;X;X;wie Profil
+(3010,0035);Entity Label;D;D;D;D;wie Profil
+(3010,0038);Entity Long Label;D;D;D;D;wie Profil
+(3010,0036);Entity Name;X;X;X;X;wie Profil
+(300A,0676);Equipment Frame of Reference Description;X;X;X;X;wie Profil
+(0012,0087);Ethics Committee Approval Effectiveness End Date;X;X;X;X;K (verschoben)
+(0012,0086);Ethics Committee Approval Effectiveness Start Date;X;X;X;X;K (verschoben)
+(0010,2160);Ethnic Group;X;X;X;X;wie Profil
+(0018,9804);Exclusion Start DateTime;D;D;D;D;K (verschoben)
+(0040,4011);Expected Completion DateTime;X;X;X;X;K (verschoben)
+(0008,0058);Failed SOP Instance UID List;U;U;U;U;wie Profil
+(0070,031A);Fiducial UID;U;U;U;U;wie Profil
+(0040,2017);Filler Order Number / Imaging Service Request;Z;Z;Z;Z;wie Profil
+(003A,032B);Filter Lookup Table Description;X;X;X;X;wie Profil
+(0040,A023);Findings Group Recording Date (Trial);X;X;X;X;K (verschoben)
+(0040,A024);Findings Group Recording Time (Trial);X;X;X;X;K (Uhrzeit unverändert)
+(3008,0054);First Treatment Date;X/D;X;X;X;K (verschoben)
+(300A,0196);Fixation Device Description;X;X;X;X;wie Profil
+(0034,0002);Flow Identifier;D;D;D;D;wie Profil
+(0034,0001);Flow Identifier Sequence;D;X;X;X;wie Profil
+(3010,007F);Fractionation Notes;Z;Z;Z;Z;wie Profil
+(300A,0072);Fraction Group Description;X;X;X;X;wie Profil
+(0018,9074);Frame Acquisition DateTime;D;D;D;D;K (verschoben)
+(0020,9158);Frame Comments;X;X;X;X;wie Profil
+(0020,0052);Frame of Reference UID;U;U;U;U;wie Profil
+(0034,0007);Frame Origin Timestamp;D;D;D;D;wie Profil
+(0018,9151);Frame Reference DateTime;D;D;D;D;K (verschoben)
+(0018,9623);Functional Sync Pulse;D;D;D;D;K (verschoben)
+(0018,1008);Gantry ID;X;X;X;X;wie Profil
+(0018,1005);Generator ID;X;X;X;X;wie Profil
+(0016,0076);GPS Altitude​;X;X;X;X;wie Profil
+(0016,0075);GPS Altitude​ Ref;X;X;X;X;wie Profil
+(0016,008C);GPS Area ​Information;X;X;X;X;wie Profil
+(0016,008D);GPS Date​ Stamp;X;X;X;X;wie Profil
+(0016,0088);GPS Dest ​Bearing;X;X;X;X;wie Profil
+(0016,0087);GPS Dest​ Bearing Ref;X;X;X;X;wie Profil
+(0016,008A);GPS Dest ​Distance;X;X;X;X;wie Profil
+(0016,0089);GPS Dest ​Distance Ref;X;X;X;X;wie Profil
+(0016,0084);GPS Dest​ Latitude;X;X;X;X;wie Profil
+(0016,0083);GPS Dest​ Latitude Ref;X;X;X;X;wie Profil
+(0016,0086);GPS Dest ​Longitude;X;X;X;X;wie Profil
+(0016,0085);GPS Dest ​Longitude Ref;X;X;X;X;wie Profil
+(0016,008E);GPS Differential;X;X;X;X;wie Profil
+(0016,007B);GPS DOP;X;X;X;X;wie Profil
+(0016,0081);GPS Img ​Direction;X;X;X;X;wie Profil
+(0016,0080);GPS Img​ Direction Ref;X;X;X;X;wie Profil
+(0016,0072);GPS Latitude​;X;X;X;X;wie Profil
+(0016,0071);GPS Latitude​ Ref;X;X;X;X;wie Profil
+(0016,0074);GPS Longitude;X;X;X;X;wie Profil
+(0016,0073);GPS Longitude Ref;X;X;X;X;wie Profil
+(0016,0082);GPS Map​ Datum;X;X;X;X;wie Profil
+(0016,007A);GPS Measure ​Mode;X;X;X;X;wie Profil
+(0016,008B);GPS Processing​ Method;X;X;X;X;wie Profil
+(0016,0078);GPS Satellites;X;X;X;X;wie Profil
+(0016,007D);GPS Speed​;X;X;X;X;wie Profil
+(0016,007C);GPS Speed​ Ref;X;X;X;X;wie Profil
+(0016,0079);GPS Status;X;X;X;X;wie Profil
+(0016,0077);GPS Time​ Stamp;X;X;X;X;wie Profil
+(0016,007F);GPS Track;X;X;X;X;wie Profil
+(0016,007E);GPS Track ​Ref;X;X;X;X;wie Profil
+(0016,0070);GPS Version ID;X;X;X;X;wie Profil
+(0070,0001);Graphic Annotation Sequence;D;X;X;X;wie Profil
+(0072,000A);Hanging Protocol Creation DateTime;D;D;D;D;K (verschoben)
+(0040,E004);HL7 Document Effective Time;X;X;X;X;K (verschoben)
+(0040,4037);Human Performer's Name;X;X;X;X;wie Profil
+(0040,4036);Human Performer's Organization;X;X;X;X;wie Profil
+(0088,0200);Icon Image Sequence (see Note 12);X;X;X;X;wie Profil
+(0008,4000);Identifying Comments;X;X;X;X;wie Profil
+(0020,4000);Image Comments;X;X;X;X;wie Profil
+(0028,4000);Image Presentation Comments;X;X;X;X;wie Profil
+(0040,2400);Imaging Service Request Comments;X;X;X;X;wie Profil
+(003A,0314);Impedance Measurement DateTime;D;D;D;D;K (verschoben)
+(4008,0300);Impressions;X;X;X;X;wie Profil
+(0068,6270);Information Issue DateTime;D;D;D;D;K (verschoben)
+(0008,0015);Instance Coercion DateTime;X;X;X;X;K (verschoben)
+(0008,0012);Instance Creation Date;X/D;X;X;X;K (verschoben)
+(0008,0013);Instance Creation Time;X/Z/D;X;X;X;K (Uhrzeit unverändert)
+(0008,0014);Instance Creator UID;U;U;U;U;wie Profil
+(0400,0600);Instance Origin Status;X;X;X;X;wie Profil
+(0008,0081);Institution Address;X;X;X;X;wie Profil
+(0008,1040);Institutional Department Name;X;X;X;K;wie Profil
+(0008,1041);Institutional Department Type Code Sequence;X;X;X;X;wie Profil
+(0008,0082);Institution Code Sequence;X/Z/D;Z;Z;Z;wie Profil
+(0008,0080);Institution Name;X/Z/D;D;D;K;wie Profil
+0018,9919;Instruction Performed DateTime;Z/D;Z;Z;Z;K (verschoben)
+(0010,1050);Insurance Plan Identification;X;X;X;X;wie Profil
+(3010,0085);Intended Fraction Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(3010,004D);Intended Phase End Date;X/D;X;X;X;K (verschoben)
+(3010,004C);Intended Phase Start Date;X/D;X;X;X;K (verschoben)
+(0040,1011);Intended Recipients of Results Identification Sequence;X;X;X;X;wie Profil
+(300A,0741);Interlock DateTime;D;D;D;D;K (verschoben)
+(300A,0742);Interlock Description;D;D;D;D;wie Profil
+(300A,0783);Interlock Origin Description;D;D;D;D;wie Profil
+(4008,0112);Interpretation Approval Date;X;X;X;X;K (verschoben)
+(4008,0113);Interpretation Approval Time;X;X;X;X;K (Uhrzeit unverändert)
+(4008,0111);Interpretation Approver Sequence;X;X;X;X;wie Profil
+(4008,010C);Interpretation Author;X;X;X;X;wie Profil
+(4008,0115);Interpretation Diagnosis Description;X;X;X;X;wie Profil
+(4008,0200);Interpretation ID;X;X;X;X;wie Profil
+(4008,0202);Interpretation ID Issuer;X;X;X;X;wie Profil
+(4008,0100);Interpretation Recorded Date;X;X;X;X;K (verschoben)
+(4008,0101);Interpretation Recorded Time;X;X;X;X;K (Uhrzeit unverändert)
+(4008,0102);Interpretation Recorder;X;X;X;X;wie Profil
+(4008,010B);Interpretation Text;X;X;X;X;wie Profil
+(4008,010A);Interpretation Transcriber;X;X;X;X;wie Profil
+(4008,0108);Interpretation Transcription Date;X;X;X;X;K (verschoben)
+(4008,0109);Interpretation Transcription Time;X;X;X;X;K (Uhrzeit unverändert)
+(0018,0035);Intervention Drug Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(0018,0027);Intervention Drug Stop Time;X;X;X;X;K (Uhrzeit unverändert)
+(0008,3010);Irradiation Event UID;U;U;U;U;wie Profil
+(0040,2004);Issue Date of Imaging Service Request;X;X;X;X;K (verschoben)
+(0038,0011);Issuer of Admission ID;X;X;X;X;wie Profil
+(0038,0014);Issuer of Admission ID Sequence;X;X;X;X;wie Profil
+(0010,0021);Issuer of Patient ID;X;X;X;X;wie Profil
+(0038,0061);Issuer of Service Episode ID;X;X;X;X;wie Profil
+(0038,0064);Issuer of Service Episode ID Sequence;X;X;X;X;wie Profil
+(0040,0513);Issuer of the Container Identifier Sequence;Z;Z;Z;Z;wie Profil
+(0040,0562);Issuer of the Specimen Identifier Sequence;Z;Z;Z;Z;wie Profil
+(0040,2005);Issue Time of Imaging Service Request;X;X;X;X;K (Uhrzeit unverändert)
+(2200,0002);Label Text;X/Z;X;X;X;wie Profil
+(0028,1214);Large Palette Color Lookup Table UID;U;U;U;U;wie Profil
+(0010,21D0);Last Menstrual Date;X;X;X;X;K (verschoben)
+(0016,004F);Lens Make;X;X;X;X;wie Profil
+(0016,0050);Lens Model;X;X;X;X;wie Profil
+(0016,0051);Lens Serial Number;X;X;X;X;wie Profil
+(0016,004E);Lens Specification;X;X;X;X;wie Profil
+(0050,0021);Long Device Description;X;X;X;X;wie Profil
+(0400,0404);MAC;X;X;X;X;wie Profil
+(0016,002B);Maker Note;X;X;X;X;wie Profil
+(0018,100B);Manufacturer's Device Class UID;U;U;U;U;wie Profil
+(3010,0043);Manufacturer's Device Identifier;Z;Z;Z;Z;wie Profil
+(0002,0003);Media Storage SOP Instance UID;U;U;U;U;wie Profil
+(0010,2000);Medical Alerts;X;X;X;X;wie Profil
+(0010,1090);Medical Record Locator;X;X;X;X;wie Profil
+(0010,1080);Military Rank;X;X;X;X;wie Profil
+(0400,0550);Modified Attributes Sequence;X;X;X;X;wie Profil
+(0020,3403);Modified Image Date;X;X;X;X;K (verschoben)
+(0020,3406);Modified Image Description;X;X;X;X;wie Profil
+(0020,3405);Modified Image Time;X;X;X;X;K (Uhrzeit unverändert)
+(0020,3401);Modifying Device ID;X;X;X;X;wie Profil
+(0400,0563);Modifying System;D;D;D;D;wie Profil
+(3008,0056);Most Recent Treatment Date;X/D;X;X;X;K (verschoben)
+(0018,937B);Multi-energy Acquisition Description;X;X;X;X;wie Profil
+(003A,0310);Multiplex Group UID;U;U;U;U;wie Profil
+(0008,1060);Name of Physician(s) Reading Study;X;X;X;X;wie Profil
+(0040,1010);Names of Intended Recipients of Results;X;X;X;X;wie Profil
+(0008,1000);Network ID;X;X;X;X;wie Profil
+(0400,0552);Nonconforming Data Element Value;X;X;X;X;wie Profil
+(0400,0551);Nonconforming Modified Attributes Sequence;X;X;X;X;wie Profil
+(0040,A192);Observation Date (Trial);X;X;X;X;K (verschoben)
+(0040,A032);Observation DateTime;X/D;X;X;X;K (verschoben)
+(0040,A033);Observation Start DateTime;X;X;X;X;K (verschoben)
+(0040,A402);Observation Subject UID (Trial);U;U;U;U;wie Profil
+(0040,A193);Observation Time (Trial);X;X;X;X;K (Uhrzeit unverändert)
+(0040,A171);Observation UID;U;U;U;U;wie Profil
+(0010,2180);Occupation;X;X;X;X;wie Profil
+(0008,1072);Operator Identification Sequence;X/D;X;X;X;wie Profil
+(0008,1070);Operators' Name;X/Z/D;D;D;D;wie Profil
+(0040,2010);Order Callback Phone Number;X;X;X;X;wie Profil
+(0040,2011);Order Callback Telecom Information;X;X;X;X;wie Profil
+(0040,2008);Order Entered By;X;X;X;X;wie Profil
+(0040,2009);Order Enterer's Location;X;X;X;X;wie Profil
+(0400,0561);Original Attributes Sequence;X;X;X;X;wie Profil
+(2100,0070);Originator;X;X;X;X;wie Profil
+(0010,1000);Other Patient IDs;X;X;X;X;wie Profil
+(0010,1002);Other Patient IDs Sequence;X;X;X;X;wie Profil
+(0010,1001);Other Patient Names;X;X;X;X;wie Profil
+(60xx,4000);Overlay Comments;X;X;X;X;wie Profil
+(60xx,3000);Overlay Data;X;X;X;X;wie Profil
+(0008,0024);Overlay Date;X;X;X;X;K (verschoben)
+(0008,0034);Overlay Time;X;X;X;X;K (Uhrzeit unverändert)
+(300A,0760);Override DateTime;D;D;D;D;K (verschoben)
+(0028,1199);Palette Color Lookup Table UID;U;U;U;U;wie Profil
+(0040,A07A);Participant Sequence;X;X;X;X;wie Profil
+(0040,A082);Participation DateTime;Z;Z;Z;Z;K (verschoben)
+(0010,1040);Patient's Address;X;X;X;X;wie Profil
+(0010,1010);Patient's Age;X;X;K;K;wie Profil
+(0010,0030);Patient's Birth Date;Z;Z;Z;Z;wie Profil
+(0010,1005);Patient's Birth Name;X;X;X;X;wie Profil
+(0010,0032);Patient's Birth Time;X;X;X;X;wie Profil
+(0038,0400);Patient's Institution Residence;X;X;X;X;wie Profil
+(0010,0050);Patient's Insurance Plan Code Sequence;X;X;X;X;wie Profil
+(0010,1060);Patient's Mother's Birth Name;X;X;X;X;wie Profil
+(0010,0010);Patient's Name;Z;Z;Z;Z;wie Profil
+(0010,0101);Patient's Primary Language Code Sequence;X;X;X;X;wie Profil
+(0010,0102);Patient's Primary Language Modifier Code Sequence;X;X;X;X;wie Profil
+(0010,21F0);Patient's Religious Preference;X;X;X;X;wie Profil
+(0010,0040);Patient's Sex;Z;Z;K;K;wie Profil
+(0010,2203);Patient's Sex Neutered;X/Z;Z;Z;Z;wie Profil
+(0010,1020);Patient's Size;X;X;K;K;wie Profil
+(0010,2155);Patient's Telecom Information;X;X;X;X;wie Profil
+(0010,2154);Patient's Telephone Numbers;X;X;X;X;wie Profil
+(0010,1030);Patient's Weight;X;X;K;K;wie Profil
+(0010,4000);Patient Comments;X;X;X;X;wie Profil
+(0010,0020);Patient ID;Z;Z;Z;Z;wie Profil
+(300A,0794);Patient Setup Photo Description;X;X;X;X;wie Profil
+(300A,0650);Patient Setup UID;U;U;U;U;wie Profil
+(0038,0500);Patient State;X;X;X;X;wie Profil
+(0040,1004);Patient Transport Arrangements;X;X;X;X;wie Profil
+(300A,0792);Patient Treatment Preparation Method Description;X;X;X;X;wie Profil
+(300A,078E);Patient Treatment Preparation Procedure Parameter Description;X;X;X;X;wie Profil
+(0040,0243);Performed Location;X;X;X;X;wie Profil
+(0040,0254);Performed Procedure Step Description;X;X;X;K;wie Profil
+(0040,0250);Performed Procedure Step End Date;X;X;X;X;K (verschoben)
+(0040,4051);Performed Procedure Step End DateTime;X;X;X;X;K (verschoben)
+(0040,0251);Performed Procedure Step End Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,0253);Performed Procedure Step ID;X;X;X;X;wie Profil
+(0040,0244);Performed Procedure Step Start Date;X;X;X;X;K (verschoben)
+(0040,4050);Performed Procedure Step Start DateTime;X;X;X;X;K (verschoben)
+(0040,0245);Performed Procedure Step Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,0241);Performed Station AE Title;X;X;X;X;wie Profil
+(0040,4030);Performed Station Geographic Location Code Sequence;X;X;X;X;wie Profil
+(0040,0242);Performed Station Name;X;X;X;X;wie Profil
+(0040,4028);Performed Station Name Code Sequence;X;X;X;X;wie Profil
+(0008,1050);Performing Physician's Name;X;X;X;X;wie Profil
+(0008,1052);Performing Physician Identification Sequence;X;X;X;X;wie Profil
+(0040,1102);Person's Address;X;X;X;X;wie Profil
+(0040,1104);Person's Telecom Information;X;X;X;X;wie Profil
+(0040,1103);Person's Telephone Numbers;X;X;X;X;wie Profil
+(0040,1101);Person Identification Code Sequence;D;X;X;X;wie Profil
+(0040,A123);Person Name;D;D;D;D;wie Profil
+(0008,1048);Physician(s) of Record;X;X;X;X;wie Profil
+(0008,1049);Physician(s) of Record Identification Sequence;X;X;X;X;wie Profil
+(0008,1062);Physician(s) Reading Study Identification Sequence;X;X;X;X;wie Profil
+(4008,0114);Physician Approving Interpretation;X;X;X;X;wie Profil
+(0040,2016);Placer Order Number / Imaging Service Request;Z;Z;Z;Z;wie Profil
+(0018,1004);Plate ID;X;X;X;X;wie Profil
+(3002,0123);Position Acquisition Template Description;X;X;X;X;wie Profil
+(3002,0121);Position Acquisition Template Name;X;X;X;X;wie Profil
+(0010,21C0);Pregnancy Status;X;X;K;K;wie Profil
+(0040,0012);Pre-Medication;X;X;X;X;wie Profil
+(300A,000E);Prescription Description;X;X;X;X;wie Profil
+(3010,007B);Prescription Notes;Z;Z;Z;Z;wie Profil
+(3010,0081);Prescription Notes Sequence;Z;Z;Z;Z;wie Profil
+(0070,0082);Presentation Creation Date;X;X;X;X;K (verschoben)
+(0070,0083);Presentation Creation Time;X;X;X;X;K (Uhrzeit unverändert)
+(0070,1101);Presentation Display Collection UID;U;U;U;U;wie Profil
+(0070,1102);Presentation Sequence Collection UID;U;U;U;U;wie Profil
+(3010,0061);Prior Treatment Dose Description;X;X;X;X;wie Profil
+(gggg,eeee) where gggg is odd;Private attributes;X;X;X;X;wie Profil
+(0040,4052);Procedure Step Cancellation DateTime;X;X;X;X;K (verschoben)
+(0044,000B);Product Expiration DateTime;X;X;X;X;K (verschoben)
+(0018,1030);Protocol Name;X/D;X;K;K;wie Profil
+(0008,1088);Pyramid Description;X;X;X;X;wie Profil
+(0020,0027);Pyramid Label;X;X;X;X;wie Profil
+(0008,0019);Pyramid UID;U;U;U;U;wie Profil
+(300A,0619);Radiation Dose Identification Label;D;D;D;D;wie Profil
+(300A,0623);Radiation Dose In-Vivo Measurement Label;D;D;D;D;wie Profil
+(300A,067D);Radiation Generation Mode Description;Z;Z;Z;Z;wie Profil
+(300A,067C);Radiation Generation Mode Label;D;D;D;D;wie Profil
+(0018,1078);Radiopharmaceutical Start DateTime;X;X;X;X;K (verschoben)
+(0018,1072);Radiopharmaceutical Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(0018,1079);Radiopharmaceutical Stop DateTime;X;X;X;X;K (verschoben)
+(0018,1073);Radiopharmaceutical Stop Time;X;X;X;X;K (Uhrzeit unverändert)
+(300C,0113);Reason for Omission Description;X;X;X;X;wie Profil
+(0040,100A);Reason for Requested Procedure Code Sequence;X;X;X;X;wie Profil
+(0032,1030);Reason for Study;X;X;X;X;wie Profil
+(3010,005C);Reason for Superseding;Z;Z;Z;Z;wie Profil
+(0400,0565);Reason for the Attribute Modification;D;D;D;D;wie Profil
+(0040,2001);Reason for the Imaging Service Request;X;X;X;X;wie Profil
+(0040,1002);Reason for the Requested Procedure;X;X;X;X;wie Profil
+(0032,1066);Reason for Visit;X;X;X;X;wie Profil
+(0032,1067);Reason for Visit Code Sequence;X;X;X;X;wie Profil
+(0074,1234);Receiving AE;X;X;X;X;wie Profil
+(300A,073A);Recorded RT Control Point DateTime;D;D;D;D;K (verschoben)
+(3010,000B);Referenced Conceptual Volume UID;U;U;U;U;wie Profil
+(0040,A13A);Referenced DateTime;D;D;D;D;K (verschoben)
+(0400,0402);Referenced Digital Signature Sequence;X;X;X;X;wie Profil
+(300A,0083);Referenced Dose Reference UID;U;U;U;U;wie Profil
+(3010,006F);Referenced Dosimetric Objective UID;U;U;U;U;wie Profil
+(3010,0031);Referenced Fiducials UID;U;U;U;U;wie Profil
+(3006,0024);Referenced Frame of Reference UID;U;U;U;U;wie Profil
+(0040,4023);Referenced General Purpose Scheduled Procedure Step Transaction UID;U;U;U;U;wie Profil
+(0008,1140);Referenced Image Sequence;X/Z/U*;X;X;X;wie Profil
+(0040,A172);Referenced Observation UID (Trial);U;U;U;U;wie Profil
+(0038,0004);Referenced Patient Alias Sequence;X;X;X;X;wie Profil
+(0010,1100);Referenced Patient Photo Sequence;X;X;X;X;wie Profil
+(0008,1120);Referenced Patient Sequence;X;X;X;X;wie Profil
+(0008,1111);Referenced Performed Procedure Step Sequence;X/Z/D;Z;Z;Z;wie Profil
+(0400,0403);Referenced SOP Instance MAC Sequence;X;X;X;X;wie Profil
+(0008,1155);Referenced SOP Instance UID;U;U;U;U;wie Profil
+(0004,1511);Referenced SOP Instance UID in File;U;U;U;U;wie Profil
+(0008,1110);Referenced Study Sequence;X/Z;Z;Z;Z;wie Profil
+(300A,0785);Referenced Treatment Position Group UID;U;U;U;U;wie Profil
+(0008,0092);Referring Physician's Address;X;X;X;X;wie Profil
+(0008,0090);Referring Physician's Name;Z;Z;Z;Z;wie Profil
+(0008,0094);Referring Physician's Telephone Numbers;X;X;X;X;wie Profil
+(0008,0096);Referring Physician Identification Sequence;X;X;X;X;wie Profil
+(0010,2152);Region of Residence;X;X;X;X;wie Profil
+(3006,00C2);Related Frame of Reference UID;U;U;U;U;wie Profil
+(0040,0275);Request Attributes Sequence;X;X;X;X;wie Profil
+(0032,1070);Requested Contrast Agent;X;X;X;X;wie Profil
+(0040,1400);Requested Procedure Comments;X;X;X;X;wie Profil
+(0032,1060);Requested Procedure Description;X/Z;Z;Z;K;wie Profil
+(0040,1001);Requested Procedure ID;X;X;X;X;wie Profil
+(0040,1005);Requested Procedure Location;X;X;X;X;wie Profil
+(0018,9937);Requested Series Description;X;X;X;X;wie Profil
+(0000,1001);Requested SOP Instance UID;U;U;U;U;wie Profil
+(0074,1236);Requesting AE;X;X;X;X;wie Profil
+(0032,1032);Requesting Physician;X;X;X;X;wie Profil
+(0032,1033);Requesting Service;X;X;X;X;wie Profil
+(0018,9185);Respiratory Motion Compensation Technique Description;X;X;X;X;wie Profil
+(0010,2299);Responsible Organization;X;X;X;X;wie Profil
+(0010,2297);Responsible Person;X;X;X;X;wie Profil
+(4008,4000);Results Comments;X;X;X;X;wie Profil
+(4008,0118);Results Distribution List Sequence;X;X;X;X;wie Profil
+(4008,0040);Results ID;X;X;X;X;wie Profil
+(4008,0042);Results ID Issuer;X;X;X;X;wie Profil
+(0008,0054);Retrieve AE Title;X;X;X;X;wie Profil
+(300E,0004);Review Date;Z;Z;Z;Z;K (verschoben)
+(300E,0008);Reviewer Name;X/Z;Z;Z;Z;wie Profil
+(300E,0005);Review Time;Z;Z;Z;Z;K (Uhrzeit unverändert)
+(3006,0028);ROI Description;X;X;X;X;wie Profil
+(3006,0038);ROI Generation Description;X;X;X;X;wie Profil
+(3006,00A6);ROI Interpreter;Z;Z;Z;Z;wie Profil
+(3006,0026);ROI Name;Z;Z;Z;Z;wie Profil
+(3006,0088);ROI Observation Description;X;X;X;X;wie Profil
+(3006,0085);ROI Observation Label;X;X;X;X;wie Profil
+(300A,0615);RT Accessory Device Slot ID;Z;Z;Z;Z;wie Profil
+(300A,0611);RT Accessory Holder Slot ID;Z;Z;Z;Z;wie Profil
+(3010,005A);RT Physician Intent Narrative;Z;Z;Z;Z;wie Profil
+(300A,0006);RT Plan Date;X/D;X;X;X;K (verschoben)
+(300A,0004);RT Plan Description;X;X;X;X;wie Profil
+(300A,0002);RT Plan Label;D;D;D;D;wie Profil
+(300A,0003);RT Plan Name;X;X;X;X;wie Profil
+(300A,0007);RT Plan Time;X/D;X;X;X;K (Uhrzeit unverändert)
+(3010,0054);RT Prescription Label;D;D;D;D;wie Profil
+(300A,062A);RT Tolerance Set Label;D;D;D;D;wie Profil
+(3010,0056);RT Treatment Approach Label;X/D;X;X;X;wie Profil
+(3010,003B);RT Treatment Phase UID;U;U;U;U;wie Profil
+(3008,0162);Safe Position Exit Date;D;D;D;D;K (verschoben)
+(3008,0164);Safe Position Exit Time;D;D;D;D;K (Uhrzeit unverändert)
+(3008,0166);Safe Position Return Date;D;D;D;D;K (verschoben)
+(3008,0168);Safe Position Return Time;D;D;D;D;K (Uhrzeit unverändert)
+(0038,001A);Scheduled Admission Date;X;X;X;X;K (verschoben)
+(0038,001B);Scheduled Admission Time;X;X;X;X;K (Uhrzeit unverändert)
+(0038,001C);Scheduled Discharge Date;X;X;X;X;K (verschoben)
+(0038,001D);Scheduled Discharge Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,4034);Scheduled Human Performers Sequence;X;X;X;X;wie Profil
+(0038,001E);Scheduled Patient Institution Residence;X;X;X;X;wie Profil
+(0040,0006);Scheduled Performing Physician's Name;X;X;X;X;wie Profil
+(0040,000B);Scheduled Performing Physician Identification Sequence;X;X;X;X;wie Profil
+(0040,0007);Scheduled Procedure Step Description;X;X;X;X;wie Profil
+(0040,0004);Scheduled Procedure Step End Date;X;X;X;X;K (verschoben)
+(0040,0005);Scheduled Procedure Step End Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,4008);Scheduled Procedure Step Expiration DateTime;X;X;X;X;K (verschoben)
+(0040,0009);Scheduled Procedure Step ID;X;X;X;X;wie Profil
+(0040,0011);Scheduled Procedure Step Location;X;X;X;X;wie Profil
+(0040,4010);Scheduled Procedure Step Modification DateTime;X;X;X;X;K (verschoben)
+(0040,0002);Scheduled Procedure Step Start Date;X;X;X;X;K (verschoben)
+(0040,4005);Scheduled Procedure Step Start DateTime;X;X;X;X;K (verschoben)
+(0040,0003);Scheduled Procedure Step Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(0040,0001);Scheduled Station AE Title;X;X;X;X;wie Profil
+(0040,4027);Scheduled Station Geographic Location Code Sequence;X;X;X;X;wie Profil
+(0040,0010);Scheduled Station Name;X;X;X;X;wie Profil
+(0040,4025);Scheduled Station Name Code Sequence;X;X;X;X;wie Profil
+(0032,1020);Scheduled Study Location;X;X;X;X;wie Profil
+(0032,1021);Scheduled Study Location AE Title;X;X;X;X;wie Profil
+(0032,1000);Scheduled Study Start Date;X;X;X;X;K (verschoben)
+(0032,1001);Scheduled Study Start Time;X;X;X;X;K (Uhrzeit unverändert)
+(0032,1010);Scheduled Study Stop Date;X;X;X;X;K (verschoben)
+(0032,1011);Scheduled Study Stop Time;X;X;X;X;K (Uhrzeit unverändert)
+(0072,005E);Selector AE Value;D;D;D;D;wie Profil
+(0072,005F);Selector AS Value;D;D;D;D;wie Profil
+(0072,0061);Selector DA Value;D;D;D;D;K (verschoben)
+(0072,0063);Selector DT Value;D;D;D;D;K (verschoben)
+(0072,0066);Selector LO Value;D;D;D;D;wie Profil
+(0072,0068);Selector LT Value;D;D;D;D;wie Profil
+(0072,0065);Selector OB Value;D;D;D;D;wie Profil
+(0072,006A);Selector PN Value;D;D;D;D;wie Profil
+(0072,006C);Selector SH Value;D;D;D;D;wie Profil
+(0072,006E);Selector ST Value;D;D;D;D;wie Profil
+(0072,006B);Selector TM Value;D;D;D;D;K (Uhrzeit unverändert)
+(0072,006D);Selector UN Value;D;D;D;D;wie Profil
+(0072,0071);Selector UR Value;D;D;D;D;wie Profil
+(0072,0070);Selector UT Value;D;D;D;D;wie Profil
+(0008,0021);Series Date;X/D;X;X;X;K (verschoben)
+(0008,103E);Series Description;X;X;K;K;wie Profil
+(0020,000E);Series Instance UID;U;U;U;U;wie Profil
+(0008,0031);Series Time;X/D;X;X;X;K (Uhrzeit unverändert)
+(0038,0062);Service Episode Description;X;X;X;X;wie Profil
+(0038,0060);Service Episode ID;X;X;X;X;wie Profil
+(300A,01B2);Setup Technique Description;X;X;X;X;wie Profil
+(300A,01A6);Shielding Device Description;X;X;X;X;wie Profil
+(0040,06FA);Slide Identifier;X;X;X;X;wie Profil
+(0010,21A0);Smoking Status;X;X;X;X;wie Profil
+(0100,0420);SOP Authorization DateTime;X;X;X;X;K (verschoben)
+(0008,0018);SOP Instance UID;U;U;U;U;wie Profil
+(3010,0015);Source Conceptual Volume UID;U;U;U;U;wie Profil
+(0018,936A);Source End DateTime;D;D;D;D;K (verschoben)
+(0064,0003);Source Frame of Reference UID;U;U;U;U;wie Profil
+(0034,0005);Source Identifier;D;D;D;D;wie Profil
+(0008,2112);Source Image Sequence;X/Z/U*;X;X;X;wie Profil
+(300A,0216);Source Manufacturer;X;X;X;X;wie Profil
+(0400,0564);Source of Previous Values;Z;Z;Z;Z;wie Profil
+(3008,0105);Source Serial Number;X/Z;X;X;X;wie Profil
+(0018,9369);Source Start DateTime;D;D;D;D;K (verschoben)
+(300A,022C);Source Strength Reference Date;D;D;D;D;K (verschoben)
+(300A,022E);Source Strength Reference Time;D;D;D;D;K (Uhrzeit unverändert)
+(0038,0050);Special Needs;X;X;X;X;wie Profil
+(0040,050A);Specimen Accession Number;X;X;X;X;wie Profil
+(0040,0602);Specimen Detailed Description;X;X;X;X;wie Profil
+(0040,0551);Specimen Identifier;D;D;D;D;wie Profil
+(0040,0610);Specimen Preparation Sequence;Z;Z;Z;Z;wie Profil
+(0040,0600);Specimen Short Description;X;X;X;X;wie Profil
+(0040,0554);Specimen UID;U;U;U;U;wie Profil
+(0018,9516);Start Acquisition DateTime;X/D;D;D;D;K (verschoben)
+(0008,0055);Station AE Title;X;X;X;X;wie Profil
+(0008,1010);Station Name;X/Z/D;D;K;K;wie Profil
+(0088,0140);Storage Media File-set UID;U;U;U;U;wie Profil
+(3006,0008);Structure Set Date;Z;Z;Z;Z;K (verschoben)
+(3006,0006);Structure Set Description;X;X;X;X;wie Profil
+(3006,0002);Structure Set Label;D;D;D;D;wie Profil
+(3006,0004);Structure Set Name;X;X;X;X;wie Profil
+(3006,0009);Structure Set Time;Z;Z;Z;Z;K (Uhrzeit unverändert)
+(0032,1040);Study Arrival Date;X;X;X;X;K (verschoben)
+(0032,1041);Study Arrival Time;X;X;X;X;K (Uhrzeit unverändert)
+(0032,4000);Study Comments;X;X;X;X;wie Profil
+(0032,1050);Study Completion Date;X;X;X;X;K (verschoben)
+(0032,1051);Study Completion Time;X;X;X;X;K (Uhrzeit unverändert)
+(0008,0020);Study Date;Z;Z;Z;Z;K (verschoben)
+(0008,1030);Study Description;X;X;K;K;wie Profil
+(0020,0010);Study ID;Z;Z;Z;Z;wie Profil
+(0032,0012);Study ID Issuer;X;X;X;X;wie Profil
+(0020,000D);Study Instance UID;U;U;U;U;wie Profil
+(0032,0034);Study Read Date;X;X;X;X;K (verschoben)
+(0032,0035);Study Read Time;X;X;X;X;K (Uhrzeit unverändert)
+(0008,0030);Study Time;Z;Z;Z;Z;K (Uhrzeit unverändert)
+(0032,0032);Study Verified Date;X;X;X;X;K (verschoben)
+(0032,0033);Study Verified Time;X;X;X;X;K (Uhrzeit unverändert)
+(0044,0010);Substance Administration DateTime;X;X;X;X;K (verschoben)
+(0020,0200);Synchronization Frame of Reference UID;U;U;U;U;wie Profil
+(0018,2042);Target UID;U;U;U;U;wie Profil
+(0040,A354);Telephone Number (Trial);X;X;X;X;wie Profil
+(0040,DB0D);Template Extension Creator UID;U;U;U;U;wie Profil
+(0040,DB0C);Template Extension Organization UID;U;U;U;U;wie Profil
+(0040,DB07);Template Local Version;X;X;X;X;K (verschoben)
+(0040,DB06);Template Version;X;X;X;X;K (verschoben)
+(4000,4000);Text Comments;X;X;X;X;wie Profil
+(2030,0020);Text String;X;X;X;X;wie Profil
+(0040,A122);Time;D;D;D;D;K (Uhrzeit unverändert)
+(0040,A112);Time of Document or Verbal Transaction (Trial);X;X;X;X;K (Uhrzeit unverändert)
+(0018,1201);Time of Last Calibration;X;X;X;X;K (Uhrzeit unverändert)
+(0018,700E);Time of Last Detector Calibration;X/D;X;X;X;K (Uhrzeit unverändert)
+(0018,1014);Time of Secondary Capture;X;X;X;X;K (Uhrzeit unverändert)
+(0008,0201);Timezone Offset From UTC;X;X;X;X;wie Profil
+(0088,0910);Topic Author;X;X;X;X;wie Profil
+(0088,0912);Topic Keywords;X;X;X;X;wie Profil
+(0088,0906);Topic Subject;X;X;X;X;wie Profil
+(0088,0904);Topic Title;X;X;X;X;wie Profil
+(0062,0021);Tracking UID;U;U;U;U;wie Profil
+(0008,1195);Transaction UID;U;U;U;U;wie Profil
+(0018,5011);Transducer Identification Sequence;X;X;X;X;wie Profil
+(3008,0024);Treatment Control Point Date;D;D;D;D;K (verschoben)
+(3008,0025);Treatment Control Point Time;D;D;D;D;K (Uhrzeit unverändert)
+(3008,0250);Treatment Date;X/D;X;X;X;K (verschoben)
+(300A,00B2);Treatment Machine Name;X/Z;X;X;X;wie Profil
+(300A,0608);Treatment Position Group Label;D;D;D;D;wie Profil
+(300A,0609);Treatment Position Group UID;U;U;U;U;wie Profil
+(300A,0700);Treatment Session UID;U;U;U;U;wie Profil
+(3010,0077);Treatment Site;D;D;D;D;wie Profil
+(300A,000B);Treatment Sites;X;X;X;X;wie Profil
+(3010,007A);Treatment Technique Notes;Z;Z;Z;Z;wie Profil
+(3008,0251);Treatment Time;X/D;X;X;X;K (Uhrzeit unverändert)
+(300A,0736);Treatment Tolerance Violation DateTime;D;D;D;D;K (verschoben)
+(300A,0734);Treatment Tolerance Violation Description;D;D;D;D;wie Profil
+(0018,100A);UDI Sequence;X;X;X;X;wie Profil
+(0040,A124);UID;U;U;U;U;wie Profil
+(0018,1009);Unique Device Identifier;X;X;X;X;wie Profil
+(3010,0033);User Content Label;D;D;D;D;wie Profil
+(3010,0034);User Content Long Label;D;D;D;D;wie Profil
+(0040,A352);Verbal Source (Trial);X;X;X;X;wie Profil
+(0040,A358);Verbal Source Identifier Code Sequence (Trial);X;X;X;X;wie Profil
+(0040,A030);Verification DateTime;D;D;D;D;K (verschoben)
+(0040,A088);Verifying Observer Identification Code Sequence;Z;Z;Z;Z;wie Profil
+(0040,A075);Verifying Observer Name;D;D;D;D;wie Profil
+(0040,A073);Verifying Observer Sequence;D;X;X;X;wie Profil
+(0040,A027);Verifying Organization;D;D;D;D;wie Profil
+(0038,4000);Visit Comments;X;X;X;X;wie Profil
+(003A,0329);​Waveform Filter Description;X;X;X;X;wie Profil
+(0018,9371);X-Ray Detector ID;D;D;D;D;wie Profil
+(0018,9373);X-Ray Detector Label;X;X;X;X;wie Profil
+(0018,9367);X-Ray Source ID;D;D;D;D;wie Profil
+(0040,4009);Human Performer Code Sequence;-;X;X;X;wie Profil
+(0008,0051);Issuer of Accession Number Sequence;-;X;X;X;wie Profil
+(0010,0024);Issuer of Patient ID Qualifiers Sequence;-;X;X;X;wie Profil
+(0010,1021);Patient's Size Code Sequence;-;X;X;X;wie Profil
+(0032,1031);Requesting Physician Identification Sequence;-;X;X;X;wie Profil
+(0032,1034);Requesting Service Code Sequence;-;X;X;X;wie Profil
+(0008,103F);Series Description Code Sequence;-;X;X;X;wie Profil
+(0040,A160);Text Value;-;X;X;X;wie Profil
+(0012,0063);Deidentification Method;set by de-identifier;set by de-identifier;set by de-identifier;set by de-identifier;wie Profil
+(0002,0016);Source Application Entity Title;-;X;X;X;wie Profil
+(3006,0012);RT Referenced Study Sequence;-;X;X;X;wie Profil
+(0008,1115);Referenced Series Sequence;-;X;X;X;wie Profil
+(3006,0014);RT Referenced Series Sequence;-;X;X;X;wie Profil
+(0040,0340);PerformedSeriesSequence;-;X;X;X;wie Profil
+(0040,0252);Performed Procedure Step Status;-;X;X;X;wie Profil
+(0008,0306);Identifying Private Elements;-;X;X;X;wie Profil
+(0008,0308);Private Data Element;-;X;X;X;wie Profil
+(0008,0309);Private Data Element Value Multiplicity;-;X;X;X;wie Profil
+(0008,030A);Private Data Element Value Representation;-;X;X;X;wie Profil
+(0008,030B);Private Data Element Number of Items;-;X;X;X;wie Profil
+(0008,030C);Private Data Element Name;-;X;X;X;wie Profil
+(0008,030D);Private Data Element Keyword;-;X;X;X;wie Profil
+(0008,030E);Private Data Element Description;-;X;X;X;wie Profil
+(0008,030F);Private Data Element Encoding;-;X;X;X;wie Profil
+(0010,0022);Type of Patient ID;-;X;X;X;wie Profil
+(0010,0033);Patient's Birth Date in Alternative Calendar;-;X;X;X;wie Profil
+(0010,0034);Patient's Death Date in Alternative Calendar;-;X;X;X;wie Profil
+(0010,0035);Patient's Alternative Calendar;-;X;X;X;wie Profil
+(0010,2201);Patient Species Description;-;X;X;X;wie Profil
+(0010,2202);Patient Species Code Sequence;-;X;X;X;wie Profil
+(0010,2292);Patient Breed Description;-;X;X;X;wie Profil
+(0010,2293);Patient Breed Code Sequence;-;X;X;X;wie Profil
+(0040,1010);Names of Intended Recipients of Results;-;X;X;X;wie Profil
+(0040,A076);Documenting Observer Identifier Code Sequence (Trial);-;X;X;X;wie Profil

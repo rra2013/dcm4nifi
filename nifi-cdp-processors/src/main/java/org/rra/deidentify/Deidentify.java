@@ -29,7 +29,17 @@ public class Deidentify {
     private final DicomEncodingOptions encOpts = DicomEncodingOptions.DEFAULT;
 
     public Attributes deidentifyAttributes(Attributes dataset, String retainTags, String pseudoPid, String pseudoName,Integer dateShift) {
-        dataset = deidentifyAttributes(dataset, retainTags, true, dateShift);
+        return deidentifyAttributes(dataset, retainTags, null, pseudoPid, pseudoName, dateShift);
+    }
+
+    /**
+     * @param profile DCMA de-identification profile: its tags are kept in addition
+     *                to {@code retainTags}, and it is recorded in (0012,0063) and
+     *                (0012,0064); {@code null} = no profile (as before)
+     */
+    public Attributes deidentifyAttributes(Attributes dataset, String retainTags, DeidProfile profile,
+                                           String pseudoPid, String pseudoName, Integer dateShift) {
+        dataset = deidentifyAttributes(dataset, retainTags, profile, true, dateShift);
         dataset.setString(Tag.PatientID, VR.LO, pseudoPid);
         dataset.setString(Tag.PatientName, VR.PN, pseudoName);
         return dataset;
@@ -41,6 +51,11 @@ public class Deidentify {
         return dataset;
     }
     public Attributes deidentifyAttributes(Attributes dataset, String retainTags, boolean remapStSerUIDs, Integer dateShift) {
+        return deidentifyAttributes(dataset, retainTags, null, remapStSerUIDs, dateShift);
+    }
+
+    public Attributes deidentifyAttributes(Attributes dataset, String retainTags, DeidProfile profile,
+                                           boolean remapStSerUIDs, Integer dateShift) {
         final int days = dateShift == null ? 0 : dateShift;
         DateShifter.checkRange(days);
         final DcmDeIdentifier deidentifier = days == 0 ? removingDates : shiftingDates;
@@ -48,9 +63,9 @@ public class Deidentify {
         final String studyIUID = dataset.getString(Tag.StudyInstanceUID, null);
         final String seriesIUID = dataset.getString(Tag.SeriesInstanceUID, null);
         //------------------------------------------------------------------------------------------
-        final List<AuxTag> retainTagsList = getRetainTagsList(retainTags);
+        final List<AuxTag> retainTagsList = retainTagsList(profile, retainTags);
         //------------------------------------------------------------------------------------------
-        deidentifier.deidentify(dataset, retainTagsList);
+        deidentifier.deidentify(dataset, retainTagsList, profile);
         //------------------------------------------------------------------------------------------
         if (remapStSerUIDs) {
             if (studyIUID != null && seriesIUID != null) {
@@ -68,6 +83,21 @@ public class Deidentify {
         //------------------------------------------------------------------------------------------
 
         return dataset;
+    }
+
+    /** Tags of the profile, then the fixed list of the flow; each tag once. */
+    List<AuxTag> retainTagsList(DeidProfile profile, String retainTags) {
+        final List<AuxTag> list = new ArrayList<>();
+        final Set<Integer> seen = new HashSet<>();
+        if (profile != null) {
+            for (AuxTag tag : getRetainTagsList(String.join(",", profile.retained()))) {
+                if (seen.add(tag.getTag())) list.add(tag);
+            }
+        }
+        for (AuxTag tag : getRetainTagsList(retainTags)) {
+            if (seen.add(tag.getTag())) list.add(tag);
+        }
+        return list;
     }
 
     List<AuxTag> getRetainTagsList(String retainTags) {

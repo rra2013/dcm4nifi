@@ -932,6 +932,60 @@ public class PseudonymizerTest {
         testRunner.assertAllFlowFilesTransferred(Pseudonymizer2.REL_FAILURE, 1);
     }
 
+    /** Wie im Flow PROCESS_ORDER: Profil aus dcma.deid.profile (Vorgabe des Properties), ohne Attribut FULL. */
+    @Test
+    public void testPseudonymizer2ProfileFromOrderAttribute() throws Exception {
+        Attributes source = DicomUtils.byteArrayToAttributes(dcmObjects.get(0));
+        source.setString(Tag.PatientAge, VR.AS, "049Y");
+        source.setString(Tag.SeriesDescription, VR.LO, "Thorax 1.0 B70f");
+        source.setString(Tag.InstitutionName, VR.LO, "Inselspital");
+        byte[] input = DicomUtils.attributesToByteArrayEVRLE(source,
+                source.createFileMetaInformation(UID.ExplicitVRLittleEndian));
+
+        for (String profile : new String[] {null, "MIDDLE", "LIGHT"}) {
+            TestRunner testRunner = createPseudonymizer2Runner();
+            Map<String, String> attributes = new HashMap<>();
+            attributes.put("dcma.pseudonym.pid", "CAIRO-001");
+            attributes.put("dcma.pseudonym.name", "CAIRO^PATIENT");
+            if (profile != null) {
+                attributes.put("dcma.deid.profile", profile);
+            }
+            testRunner.enqueue(input, attributes);
+            testRunner.run();
+            testRunner.assertAllFlowFilesTransferred(Pseudonymizer2.REL_SUCCESS, 1);
+
+            Attributes out = DicomUtils.byteArrayToAttributes(
+                    testRunner.getFlowFilesForRelationship(Pseudonymizer2.REL_SUCCESS).get(0).toByteArray());
+            List<String> methods = List.of(out.getStrings(Tag.DeidentificationMethod));
+            if (profile == null) {
+                Assertions.assertTrue(methods.contains("DCMA profile FULL"), methods.toString());
+                Assertions.assertFalse(out.contains(Tag.PatientAge));
+                Assertions.assertFalse(out.contains(Tag.SeriesDescription));
+            } else {
+                Assertions.assertTrue(methods.contains("DCMA profile " + profile), methods.toString());
+                Assertions.assertEquals("049Y", out.getString(Tag.PatientAge));
+                Assertions.assertEquals("Thorax 1.0 B70f", out.getString(Tag.SeriesDescription));
+            }
+            Assertions.assertEquals("LIGHT".equals(profile), "Inselspital".equals(out.getString(Tag.InstitutionName)),
+                    "institution only in LIGHT");
+        }
+    }
+
+    @Test
+    public void testPseudonymizer2UnknownProfileFails() {
+        TestRunner testRunner = createPseudonymizer2Runner();
+        testRunner.enqueue(dcmObjects.get(0), Map.of(
+                "dcma.pseudonym.pid", "CAIRO-001",
+                "dcma.pseudonym.name", "CAIRO^PATIENT",
+                "dcma.deid.profile", "PatientName"));
+        testRunner.run();
+
+        testRunner.assertAllFlowFilesTransferred(Pseudonymizer2.REL_FAILURE, 1);
+        Assertions.assertEquals("Invalid de-identification profile",
+                testRunner.getFlowFilesForRelationship(Pseudonymizer2.REL_FAILURE).get(0)
+                        .getAttribute(Pseudonymizer2.RESULT_ERROR_MESSAGE));
+    }
+
     @Test
     public void testPseudonymizer2RetainTags() {
 
