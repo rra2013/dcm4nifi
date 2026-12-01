@@ -24,6 +24,8 @@ import org.apache.nifi.processor.Relationship;
 import org.apache.nifi.processor.exception.ProcessException;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -104,6 +106,7 @@ public class NifiHL7HapiServer implements IHL7Server, ReceivingApplication<Messa
         MinLowerLayerProtocol llp = new MinLowerLayerProtocol(true);
         llp.setCharset(charset);
         context.setLowerLayerProtocol(llp);
+        ensurePortAvailable(port);
         server = context.newServer(port, useTls);
         server.registerApplication(msgType, trigger, this);
         server.registerConnectionListener(this);
@@ -123,6 +126,23 @@ public class NifiHL7HapiServer implements IHL7Server, ReceivingApplication<Messa
                     + (cause != null ? ": " + cause.getMessage() : ""), cause);
         }
         log.info("HL7 Server started on port {} (charset {}). OK.", port, charset);
+    }
+
+    /**
+     * HAPI binds the server socket asynchronously in its acceptor thread. A bind error
+     * may therefore only be recorded after startAndWait() has returned, so the check
+     * after startAndWait() alone is timing dependent. Check the port up front so an
+     * occupied port fails reliably. SO_REUSEADDR is set so that sockets of a just
+     * stopped server in TIME_WAIT do not count as "in use".
+     */
+    private static void ensurePortAvailable(int port) {
+        try (ServerSocket probe = new ServerSocket()) {
+            probe.setReuseAddress(true);
+            probe.bind(new InetSocketAddress(port));
+        } catch (IOException e) {
+            throw new ProcessException("HL7 server is not listening on port " + port
+                    + ": port is already in use (" + e.getMessage() + ")", e);
+        }
     }
 
     @Override
