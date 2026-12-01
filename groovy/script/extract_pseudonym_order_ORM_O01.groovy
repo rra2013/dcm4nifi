@@ -247,6 +247,21 @@ try {
             }
         }
 
+        // De-Identifikationsprofil (dcma-order DEID_PROFILE): nur der Name FULL,
+        // MIDDLE oder LIGHT; die Tag-Listen stehen fest im Pseudonymizer2
+        // (DeidProfile), damit eine Nachricht nie mehr behalten lässt als ein
+        // freigegebenes Profil. Fehlt die OBX (ältere Nachricht), bleibt
+        // dcma.deid.profile ungesetzt und der Pseudonymizer2 nimmt FULL. Ein
+        // unbekannter Wert lehnt den ganzen Auftrag ab.
+        def profileAttributes = [:]
+        String deidProfile = optionalSingle("DEID_PROFILE")?.toUpperCase(Locale.ROOT)
+        if (deidProfile != null) {
+            if (!(deidProfile in ["FULL", "MIDDLE", "LIGHT"])) {
+                throw new IllegalArgumentException("Invalid DEID_PROFILE: expected FULL, MIDDLE or LIGHT")
+            }
+            profileAttributes["dcma.deid.profile"] = deidProfile
+        }
+
         def seriesUids = observations["SERIES_UID"]
 
         if (seriesUids.isEmpty()) {
@@ -270,7 +285,7 @@ try {
                 "dcma.sharepoint.user"  : sharepointUser,
                 "dcma.sharepoint.email" : sharepointEmail,
                 "mime.type"              : "text/csv"
-        ] + deliveryAttributes + dateShiftAttributes
+        ] + deliveryAttributes + dateShiftAttributes + profileAttributes
 
         // One FlowFile per Study/Series combination.
         for (String seriesUid : seriesUids) {

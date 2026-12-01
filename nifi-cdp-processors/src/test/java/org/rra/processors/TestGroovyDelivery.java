@@ -28,9 +28,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Lieferung per DICOM C-STORE oder auf einen externen Datenträger (dcma-order
- * DELIVERY_*) und Datumsversatz
- * (DATE_SHIFT_DAYS): extract_pseudonym_order_ORM_O01.groovy setzt
- * dcma.delivery.* und dcma.date.shift.days,
+ * DELIVERY_*), Datumsversatz (DATE_SHIFT_DAYS) und De-Identifikationsprofil
+ * (DEID_PROFILE): extract_pseudonym_order_ORM_O01.groovy setzt
+ * dcma.delivery.*, dcma.date.shift.days und dcma.deid.profile,
  * pseudonym_instance_failed.groovy meldet StoreScu-Fehler als STORE_FAILED.
  */
 @DisabledOnOs(OS.WINDOWS)
@@ -237,6 +237,48 @@ public class TestGroovyDelivery {
             String error = runner.getFlowFilesForRelationship(ExecuteGroovyScript.REL_FAILURE).get(0)
                     .getAttribute("ERROR_MESSAGE");
             assertFalse(error != null && error.contains(shift), error);
+        }
+    }
+
+    @Test
+    public void deidProfileIsSetOnEverySeries() throws Exception {
+        for (String[] profile : new String[][] {{"FULL", "FULL"}, {"MIDDLE", "MIDDLE"}, {"light", "LIGHT"}}) {
+            Map<String, String> values = delivery("DOWNLOAD", null, null, null);
+            values.put("DEID_PROFILE", profile[0]);
+            TestRunner runner = runner("extract_pseudonym_order_ORM_O01.groovy");
+            runner.enqueue(orm(values));
+            runner.run();
+
+            runner.assertTransferCount(ExecuteGroovyScript.REL_FAILURE, 0);
+            List<MockFlowFile> series = runner.getFlowFilesForRelationship(ExecuteGroovyScript.REL_SUCCESS);
+            assertEquals(3, series.size());
+            series.forEach(flowFile -> flowFile.assertAttributeEquals("dcma.deid.profile", profile[1]));
+        }
+    }
+
+    @Test
+    public void messageWithoutDeidProfileSetsNoAttribute() throws Exception {
+        TestRunner runner = runner("extract_pseudonym_order_ORM_O01.groovy");
+        runner.enqueue(orm(delivery("DOWNLOAD", null, null, null)));
+        runner.run();
+
+        List<MockFlowFile> series = runner.getFlowFilesForRelationship(ExecuteGroovyScript.REL_SUCCESS);
+        assertEquals(3, series.size());
+        // Pseudonymizer2 then uses FULL
+        series.forEach(flowFile -> flowFile.assertAttributeNotExists("dcma.deid.profile"));
+    }
+
+    @Test
+    public void unknownDeidProfileFailsTheWholeMessage() throws Exception {
+        for (String profile : new String[] {"NONE", "PatientName", "MIDDLE,PatientName", "${dcma.order.id}"}) {
+            Map<String, String> values = delivery("DOWNLOAD", null, null, null);
+            values.put("DEID_PROFILE", profile);
+            TestRunner runner = runner("extract_pseudonym_order_ORM_O01.groovy");
+            runner.enqueue(orm(values));
+            runner.run();
+
+            runner.assertTransferCount(ExecuteGroovyScript.REL_SUCCESS, 0);
+            runner.assertTransferCount(ExecuteGroovyScript.REL_FAILURE, 1);
         }
     }
 
