@@ -16,7 +16,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -44,13 +43,6 @@ public class DeidProfileExcelTest {
 
     /** Rows set by the code itself, not by the action table. */
     private static final List<Integer> SET_BY_DEIDENTIFIER = List.of(Tag.DeidentificationMethod);
-
-    /**
-     * Known differences between Excel and code, with the reason. Issuer of
-     * Patient ID: Deidentify sets it to "IDSC_DCMA" after the de-identification
-     * (Excel: X); to be corrected in the Excel.
-     */
-    private static final Map<Integer, String> CODE_DIFFERS = Map.of(Tag.IssuerOfPatientID, "D");
 
     private record Row(int tag, String name, String full, String middle, String light, String dateShift) {
         String profile(DeidProfile profile) {
@@ -80,6 +72,8 @@ public class DeidProfileExcelTest {
         }
         Assertions.assertEquals(4, skipped, "only the repeating groups and private attributes are skipped");
         Assertions.assertTrue(rows.size() > 600, "Excel export incomplete: " + rows.size() + " rows");
+        Assertions.assertEquals(rows.size(), rows.stream().map(Row::tag).distinct().count(),
+                "every tag only once in the Excel");
         return rows;
     }
 
@@ -163,7 +157,7 @@ public class DeidProfileExcelTest {
                 continue;
             }
             for (DeidProfile profile : DeidProfile.values()) {
-                String withoutShift = CODE_DIFFERS.getOrDefault(row.tag(), row.profile(profile));
+                String withoutShift = row.profile(profile);
                 String withShift = "wie Profil".equals(row.dateShift()) ? withoutShift : row.dateShift();
                 String got = actual(row.tag(), profile, 0);
                 if (!withoutShift.equals(got)) {

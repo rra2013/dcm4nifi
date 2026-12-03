@@ -1,7 +1,8 @@
-# Generated from the Excel "DICOM_Tags_Confidentiality_Options_ISDS_new.xlsx" (sheet SUMMARY,
-# columns B, C, D, F, G, H, I), the tag list of the concept "Konzept:
-# De-Identifikationsprofile für DCMA" (MIDDLE and LIGHT not yet approved). Do not edit
-# by hand: export the Excel again when it changes. Checked by DeidProfileExcelTest.
+# Generated from the Excel "DICOM_Tags_Confidentiality_Options_ISDS" (sheet SUMMARY, columns
+# B, C, D, F, G, H, I; version of 2026-12-03 with Issuer of Patient ID = D), the tag list of
+# the concept "Konzept: De-Identifikationsprofile für DCMA" (approved by the governance on
+# 2026-12-03). Do not edit by hand: export the Excel again when it changes. Checked by
+# DeidProfileExcelTest.
 Tag;Attribute Name;Basic Profile;FULL;MIDDLE;LIGHT;Date Shift
 (0008,0050);Accession Number;Z;Z;Z;Z;wie Profil
 (0018,4000);Acquisition Comments;X;X;X;X;wie Profil
@@ -241,7 +242,7 @@ Tag;Attribute Name;Basic Profile;FULL;MIDDLE;LIGHT;Date Shift
 (0040,2004);Issue Date of Imaging Service Request;X;X;X;X;K (verschoben)
 (0038,0011);Issuer of Admission ID;X;X;X;X;wie Profil
 (0038,0014);Issuer of Admission ID Sequence;X;X;X;X;wie Profil
-(0010,0021);Issuer of Patient ID;X;X;X;X;wie Profil
+(0010,0021);Issuer of Patient ID;X;D;D;D;wie Profil
 (0038,0061);Issuer of Service Episode ID;X;X;X;X;wie Profil
 (0038,0064);Issuer of Service Episode ID Sequence;X;X;X;X;wie Profil
 (0040,0513);Issuer of the Container Identifier Sequence;Z;Z;Z;Z;wie Profil
@@ -643,5 +644,4 @@ Tag;Attribute Name;Basic Profile;FULL;MIDDLE;LIGHT;Date Shift
 (0010,2202);Patient Species Code Sequence;-;X;X;X;wie Profil
 (0010,2292);Patient Breed Description;-;X;X;X;wie Profil
 (0010,2293);Patient Breed Code Sequence;-;X;X;X;wie Profil
-(0040,1010);Names of Intended Recipients of Results;-;X;X;X;wie Profil
 (0040,A076);Documenting Observer Identifier Code Sequence (Trial);-;X;X;X;wie Profil
